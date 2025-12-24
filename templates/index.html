@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线课程平台 - Live Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">📺</div>
+                <div class="logo-text">
+                    <span class="logo-chinese">在线课程平台</span>
+                    <span class="logo-english">Live Learning</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Side: Video Player -->
+            <div class="left-section">
+                <!-- Video Player -->
+                <div class="video-player">
+                    <video id="videoPlayer" controls>
+                        <source src="" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <div class="play-button-large">
+                            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                <circle cx="40" cy="40" r="38" stroke="white" stroke-width="4"/>
+                                <path d="M32 24 L32 56 L56 40 Z" fill="white"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="video-controls">
+                        <button class="control-btn" id="playPauseBtn">⏸</button>
+                        <button class="control-btn" id="volumeBtn">🔊</button>
+                        <div class="control-spacer"></div>
+                        <button class="control-btn" id="settingsBtn">⚙️</button>
+                        <button class="control-btn" id="fullscreenBtn">⛶</button>
+                    </div>
+                </div>
+
+                <!-- Course Information -->
+                <div class="course-info">
+                    <div class="info-item">
+                        <span class="info-label">课程标题 :</span>
+                        <span class="info-content" id="courseTitle">Python基础编程课程</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">课程简介 :</span>
+                        <span class="info-content" id="courseIntro">本课程将从零开始教授Python编程语言的基础知识，包括变量、数据类型、控制结构、函数等核心概念。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Chat -->
+            <div class="right-section">
+                <!-- Chat Danmu Section -->
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <h2>聊天弹幕</h2>
+                    </div>
+                    <!-- FAQ搜索栏 -->
+                    <div class="faq-search-container">
+                        <div class="faq-search-box">
+                            <input 
+                                type="text" 
+                                id="faqSearchInput" 
+                                class="faq-search-input" 
+                                placeholder="🔍 搜索常见问题（如：作业提交、成绩查询等）"
+                            >
+                            <button class="faq-search-btn" id="faqSearchBtn">搜索</button>
+                        </div>
+                        <div class="faq-suggestions" id="faqSuggestions"></div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be inserted here -->
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            class="chat-input" 
+                            placeholder="请输入内容"
+                            maxlength="200"
+                        >
+                        <button class="send-btn" id="sendBtn">发送</button>
+                    </div>
+                </div>
+
+                <!-- Instructor Information -->
+                <div class="instructor-info">
+                    <h3>讲师</h3>
+                    <div class="instructor-profile">
+                        <div class="instructor-avatar">👨‍🏫</div>
+                        <div class="instructor-details">
+                            <div class="instructor-name">张老师</div>
+                            <div class="instructor-bio">简介：拥有10年编程教学经验，专注于Python和数据科学领域的教学。</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">讲授课程 :</span>
+                        <span class="info-content">Python基础、Python进阶、数据科学入门</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

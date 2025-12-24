@@ -1,0 +1,10 @@
+streamlit
+python-pptx
+moviepy
+openai
+edge-tts
+asyncio
+python-dotenv
+requests
+Pillow
+watchdog
